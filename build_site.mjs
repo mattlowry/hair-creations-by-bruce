@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SERVICES, PRICING_CATEGORIES } from './data_services.mjs';
 import { LOCATIONS, GUIDES } from './data_locations_guides.mjs';
 
-const ROOT_DIR = '/Users/matthewlong/Coding Projects/BruceHairSalon';
+const ROOT_DIR = fileURLToPath(new URL('.', import.meta.url));
 const SITE_URL = 'https://haircreationsbybruce.com';
 const GMB_SHARE_URL = 'https://share.google/ScWClGImdYNKcHbtd';
 const GOOGLE_MAPS_URL = 'https://goo.gl/maps/mfuqkS9FENGV3swc8';
@@ -176,7 +177,7 @@ function renderLayout({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="${toRel(relPath, '/assets/css/styles.css')}" />
+  <link rel="stylesheet" href="${toRel(relPath, '/assets/css/styles.css')}" />${relPath === 'index.html' ? '\n  <link rel="stylesheet" href="assets/css/atelier-hero.css?v=studio-loop" />' : ''}
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -448,54 +449,35 @@ function buildHomePage() {
   ).join('\n');
 
   const bodyHtml = `
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">McLean’s Private Color, Cut &amp; Extension Atelier</span>
-          <h1>Bespoke Hair Extensions, Custom Color &amp; Tailored Cuts in McLean, VA</h1>
-          <p class="lead-text">
-            Welcome to <strong>Hair Creations by Bruce</strong> (<em>Bruce @ Salon Dyanne</em> in the McLean House Condo Building). With over 30 years of experience in McLean and Fairfax, Bruce delivers unhurried, one-on-one Remy hair extensions, dimensional Wella &amp; Goldwell color, Brazilian Blowouts, men’s hair replacement systems, and precision cuts—starting at <strong>6:00 AM Monday through Saturday</strong>.
-          </p>
-          <div class="hero-actions">
-            <a href="tel:+15712133667" class="btn btn-primary">Call (571) 213-3667</a>
-            <a href="${toRel(relPath, '/pricing.html')}" class="btn btn-secondary">View 2026 Price Menu</a>
-            <a href="${GMB_SHARE_URL}" target="_blank" rel="noopener" class="btn btn-secondary">Google Profile &#8599;</a>
-          </div>
-          <div class="trust-strip">
-            <div class="trust-item">
-              <strong>30+ Years</strong>
-              <span>Master Stylist in McLean &amp; Fairfax</span>
-            </div>
-            <div class="trust-item">
-              <strong>6am – 3pm</strong>
-              <span>Mon–Sat Private Morning Hours</span>
-            </div>
-            <div class="trust-item">
-              <strong>BYOH Welcome</strong>
-              <span>Bring Your Own Extensions or Hair System</span>
-            </div>
-            <div class="trust-item">
-              <strong>Studio &amp; Mobile</strong>
-              <span>McLean Suite 106 + Home/Facility Visits</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-media">
-          <div class="hero-image-frame">
-            <img src="${toRel(relPath, '/assets/images/hero-salon.jpg')}" alt="Private luxury styling suite at Hair Creations by Bruce in McLean, Virginia" fetchpriority="high" width="960" height="720" />
-          </div>
-          <div class="hero-floating-card">
-            <div>
-              <strong style="display:block; color:var(--ink-primary); font-size:0.92rem;">6800 Fleetwood Rd, Suite 106 &middot; McLean, VA 22101</strong>
-              <span style="font-size:0.8125rem; color:var(--ink-muted);">McLean House Condo Building &middot; Free Consultation on Extensions &amp; Systems</span>
-            </div>
-            <a href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Directions &#8599;</a>
+    <section class="atelier" aria-labelledby="atelier-title">
+      <div class="atelier-film">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/film/chairside-title.webp?v=hand-release" />
+          <img srcset="assets/film/chairside-mobile.webp?v=hand-release 720w, assets/film/chairside.webp?v=hand-release 1200w" sizes="(max-width: 62rem) 100vw, 65vw" src="assets/film/chairside.webp?v=hand-release" alt="" width="1200" height="800" fetchpriority="high" />
+        </picture>
+        <video id="atelier-film" data-src="assets/film/chairside.mp4?v=hand-release" data-mobile-src="assets/film/chairside-mobile.mp4?v=hand-release" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="atelier-inner">
+        <div class="atelier-copy">
+          <p class="atelier-location">Private hair studio &nbsp; / &nbsp; McLean, VA</p>
+          <h1 id="atelier-title">Precision cuts.<br><em>Bespoke color.</em></h1>
+          <p class="atelier-intro">Dimensional highlights, custom Remy extensions, and a cut shaped around you. One-on-one with Bruce at Salon Dyanne.</p>
+          <div class="atelier-actions">
+            <a class="atelier-book" href="${toRel(relPath, '/contact.html')}">Book with Bruce <span aria-hidden="true">&rarr;</span></a>
+            <a class="atelier-price" href="${toRel(relPath, '/pricing.html')}">View pricing</a>
           </div>
         </div>
       </div>
     </section>
+    <div class="atelier-studio">
+      <div class="container atelier-studio-inner">
+        <span>30+ years in McLean &amp; Fairfax</span>
+        <span>Mon–Sat &nbsp;6 am–3 pm</span>
+        <a href="tel:+15712133667">Call (571) 213-3667</a>
+        <a href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener">McLean House &middot; Suite 106 &nbsp; &#8599;</a>
+      </div>
+    </div>
+    <script src="assets/js/atelier-hero.js?v=studio-loop" defer></script>
 
     <!-- About Section (Preserves legacy #About anchor; uses 2 dedicated non-duplicate studio photos!) -->
     <section id="About" class="section bg-elevated">

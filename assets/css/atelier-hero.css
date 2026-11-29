@@ -1,0 +1,207 @@
+.atelier {
+  --atelier-ink: #171214;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: var(--atelier-ink);
+  color: #faf5ee;
+}
+
+.atelier-film {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 65%;
+  z-index: -1;
+}
+
+.atelier-film img,
+.atelier-film video {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.atelier-film video { opacity: 0; }
+.atelier-film video.has-frame { opacity: 1; }
+
+.atelier-film::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, var(--atelier-ink), rgba(23,18,20,.88) 5%, rgba(23,18,20,.32) 19%, transparent 34%);
+}
+
+.atelier-inner {
+  width: min(100%, 100rem);
+  min-height: clamp(32rem, 43vw, 45rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  padding: 4rem clamp(2rem, 6.3vw, 7rem);
+}
+
+.atelier-copy { max-width: 46%; }
+
+.atelier-location {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin: 0 0 clamp(1.45rem, 2.4vw, 2rem);
+  color: #debc9c;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+.atelier-location::before {
+  content: "";
+  width: 2.1rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.atelier h1 {
+  font-size: clamp(4rem, 6.5vw, 7.4rem);
+  letter-spacing: -.045em;
+  line-height: .93;
+  color: #fff8ef;
+  margin: 0;
+}
+
+.atelier h1 em {
+  font-weight: 600;
+  color: #e5ba98;
+}
+
+.atelier-intro {
+  margin: clamp(1.35rem, 2.1vw, 2rem) 0 0;
+  max-width: 25rem;
+  color: #e2d8cf;
+  font-size: clamp(.96rem, 1.2vw, 1.1rem);
+  line-height: 1.65;
+}
+
+.atelier-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+  margin-top: 1.9rem;
+  font-weight: 600;
+  font-size: .87rem;
+}
+
+.atelier-book, .atelier-price {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  text-decoration: none;
+}
+
+.atelier-book {
+  gap: 1.35rem;
+  padding: .7rem 1.4rem;
+  border-radius: .15rem;
+  background: #f5e9db;
+  color: #221917;
+}
+.atelier-book span { font-size: 1.2rem; }
+.atelier-book:hover { background: #e9c3a5; color: #221917; }
+.atelier-price { color: #faf5ee; text-decoration: underline; text-underline-offset: .42em; }
+.atelier-price:hover { color: #e9c3a5; }
+
+.atelier :focus-visible { outline: 2px solid #e5ba98; outline-offset: 4px; }
+
+.atelier-studio {
+  background: #eee7de;
+  border-bottom: 1px solid #d3c8bb;
+}
+.atelier-studio-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  color: #524338;
+  font-size: .73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.atelier-studio-inner a { color: inherit; text-underline-offset: .25rem; }
+
+@media (max-width: 62rem) {
+  .atelier { display: flex; flex-direction: column; }
+  .atelier-film {
+    position: relative;
+    width: 100%;
+    height: clamp(15rem, 66vw, 27rem);
+  }
+  .atelier-film img, .atelier-film video { object-position: center 55%; }
+  .atelier-film::after {
+    background: linear-gradient(0deg, var(--atelier-ink), rgba(23,18,20,.45) 10%, transparent 28%);
+  }
+  .atelier-inner {
+    min-height: auto;
+    padding: .2rem clamp(1.35rem, 6vw, 2.5rem) 2.3rem;
+  }
+  .atelier-copy { max-width: 100%; }
+  .atelier-location { font-size: .64rem; margin-bottom: 1rem; }
+  .atelier h1 { font-size: clamp(3.05rem, 11vw, 5.25rem); }
+  .atelier-intro { margin-top: 1rem; line-height: 1.5; }
+  .atelier-actions { margin-top: 1.25rem; }
+  .atelier-studio-inner {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .35rem 1.25rem;
+    text-align: center;
+    font-size: .65rem;
+    padding-block: .85rem;
+  }
+}
+
+/* The compact header keeps the film and booking action in the first phone view. */
+@media (max-width: 42rem) {
+  .site-header .header-cta { display: none; }
+  .site-header .header-inner { min-height: 4.5rem; gap: .75rem; padding-inline: 1rem; }
+  .brand-logo { gap: .55rem; }
+  .brand-medallion { width: 2.45rem; height: 2.45rem; }
+  .brand-name { font-size: clamp(1.04rem, 4.5vw, 1.6rem); }
+  .brand-sub { font-size: .54rem; }
+  .mobile-menu-toggle { padding: .5rem .7rem; }
+  .utility-ribbon-inner { white-space: normal; text-align: center; }
+  .utility-ribbon .utility-group { white-space: normal; }
+}
+
+@media (min-width: 62.01rem) and (max-width: 95rem) {
+  .site-header .header-inner { gap: 1.2rem; padding-inline: 1.5rem; }
+  .header-phone-link { display: none; }
+  .nav-list { gap: clamp(.45rem, 1vw, 1rem); }
+  .header-cta { padding-left: 1rem; }
+}
+@media (min-width: 62.01rem) and (max-width: 76rem) {
+  .header-cta { display: none; }
+  .brand-medallion { width: 2.6rem; height: 2.6rem; }
+  .brand-logo { gap: .6rem; }
+  .main-nav { justify-content: flex-end; }
+}
+@media (min-width: 38.01rem) and (max-width: 88rem) {
+  .utility-hide-tablet { display: none; }
+}
+@media (min-width: 38.01rem) and (max-width: 67rem) {
+  .utility-hide-mobile { display: none; }
+  .utility-ribbon-inner { justify-content: center; }
+}
+@media (max-width: 23rem) {
+  .brand-sub { letter-spacing: .06em; font-size: .49rem; }
+  .brand-medallion { width: 2rem; height: 2rem; }
+  .site-header .header-inner { padding-inline: .75rem; gap: .4rem; }
+  .atelier-actions { gap: 1.1rem; font-size: .8rem; }
+  .atelier-book { gap: .75rem; padding-inline: 1rem; }
+  .atelier-location { gap: .55rem; letter-spacing: .13em; }
+  .atelier-location::before { width: 1.25rem; }
+  .price-row { flex-wrap: wrap; gap: .25rem; }
+}
