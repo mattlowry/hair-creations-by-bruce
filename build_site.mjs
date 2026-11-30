@@ -6,6 +6,9 @@ import { LOCATIONS, GUIDES } from './data_locations_guides.mjs';
 
 const ROOT_DIR = fileURLToPath(new URL('.', import.meta.url));
 const SITE_URL = 'https://haircreationsbybruce.com';
+// The rebuilt site is currently shared on its public Vercel production domain.
+const SHARE_ORIGIN = 'https://hair-creations-by-bruce.vercel.app';
+const STUDIO_CARD = '/assets/images/chairside-social.jpg';
 const GMB_SHARE_URL = 'https://share.google/ScWClGImdYNKcHbtd';
 const GOOGLE_MAPS_URL = 'https://goo.gl/maps/mfuqkS9FENGV3swc8';
 const TODAY_ISO = '2026-10-17';
@@ -40,13 +43,15 @@ function renderLayout({
   title,
   metaDescription,
   canonicalPath,
-  ogImage = '/assets/images/hero-salon.jpg',
+  ogImage = STUDIO_CARD,
   breadcrumbs = [],
   extraJsonLd = [],
   bodyHtml
 }) {
   const canonicalUrl = `${SITE_URL}/${canonicalPath === 'index.html' ? '' : canonicalPath}`;
-  const ogImageUrl = `${SITE_URL}${ogImage}`;
+  const shareUrl = new URL(canonicalPath === 'index.html' ? '/' : canonicalPath, SHARE_ORIGIN).href;
+  const ogImageUrl = new URL(ogImage, SHARE_ORIGIN).href;
+  const studioCardAlt = 'A stylist trims chestnut hair beside the Hair Creations by Bruce crest and the words “Precision cuts. Bespoke color.”';
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',
@@ -167,9 +172,16 @@ function renderLayout({
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${title.replace(/"/g, '&quot;')}" />
   <meta property="og:site_name" content="Hair Creations by Bruce" />
-  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:url" content="${shareUrl}" />
   <meta property="og:description" content="${metaDescription.replace(/"/g, '&quot;')}" />
   <meta property="og:image" content="${ogImageUrl}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="${ogImageUrl}" />${ogImage === STUDIO_CARD ? `
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${studioCardAlt}" />
+  <meta name="twitter:image:alt" content="${studioCardAlt}" />` : ''}
   <meta property="og:locale" content="en_US" />
 
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
