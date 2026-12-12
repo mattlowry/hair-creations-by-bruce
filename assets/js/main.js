@@ -13,6 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
       mainNav.classList.toggle('is-open', !expanded);
     });
 
+    document.addEventListener('click', event => {
+      if (mainNav.classList.contains('is-open') && !menuBtn.contains(event.target)) {
+        mainNav.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && mainNav.classList.contains('is-open')) {
         menuBtn.setAttribute('aria-expanded', 'false');
@@ -42,9 +49,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Interactive Appointment Request Form -> Pre-filled Mailto + SMS helper
+  // Keep previous/next within the selected collection.
+  const viewer = document.getElementById('look-viewer');
+  if (viewer?.showModal) {
+    const links = [...document.querySelectorAll('.lookbook .photo-frame')];
+    const [close, previous, next] = viewer.querySelectorAll('button');
+    const photo = viewer.querySelector('img');
+    const caption = viewer.querySelector('#look-title');
+    let collection, index;
+    function showLook(offset) {
+      index = (index + offset + collection.length) % collection.length;
+      const link = collection[index];
+      photo.src = link.href;
+      photo.alt = link.querySelector('img').alt;
+      caption.textContent = photo.alt;
+      previous.hidden = next.hidden = collection.length < 2;
+    }
+    links.forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      collection = links.filter(item => !item.closest('figure').hidden);
+      index = collection.indexOf(link);
+      showLook(0);
+      viewer.showModal();
+    }));
+    close.addEventListener('click', () => viewer.close());
+    previous.addEventListener('click', () => showLook(-1));
+    next.addEventListener('click', () => showLook(1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showLook(-1);
+      if (event.key === 'ArrowRight') showLook(1);
+    });
+  }
+
+  // The client reviews and sends the draft in their own mail app.
   const bookingForm = document.getElementById('appointment-request-form');
   if (bookingForm) {
+    bookingForm.hidden = false;
     bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const formData = new FormData(bookingForm);
@@ -71,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (statusBox) {
         statusBox.hidden = false;
         statusBox.innerHTML = `
-          <strong>✓ Request Ready!</strong> Opening your email client addressed to <code>Sambru703@aol.com</code>.
+          <strong>Send the draft in your email app.</strong> If it didn’t open, email Bruce at <a href="mailto:Sambru703@aol.com">Sambru703@aol.com</a>.
           For the fastest response, you can also call or text Bruce directly at <a href="tel:+15712133667">(571) 213-3667</a>.
         `;
       }
